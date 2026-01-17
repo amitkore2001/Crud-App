@@ -1,0 +1,44 @@
+<h3> Add Product here!!</h3>
+<div>
+    <label>Enter Id:</label>
+    <input type="text" name="" id=""[(ngModel)]="pid">
+</div>
+<div>
+    <label>Enter Name:</label>
+    <input type="text" name="" id=""[(ngModel)]="pname">
+</div>
+<div>
+    <label>Enter Price:</label>
+    <input type="text" name="" id=""[(ngModel)]="pprice">
+</div>
+<div>
+<button type="text"class=" btn btn-primary" (click)="addproduct()">{{btn_name}}</button>
+</div>
+ 
+<hr>
+@if(productlist.length==0){
+<div>
+    <p>Product list is not available</p>
+</div>
+}
+@else{
+    <div>
+        <table border="1" width="50%">
+            <tr>
+                <th>Product Id</th>
+                <th>Product Name</th>
+                <th>Product Price</th>
+            </tr>
+@for(i of productlist;track i.id){
+    <tr>
+        <td>{{i.id}}</td>
+        <td>{{i.name}}</td>
+        <td>{{i.price}}</td>
+        <td> <button type="button" (click)="editProduct(i)">edit</button></td>
+        <td><button type="button" (click)="deleteProduct(i)">delete</button></td>
+
+    </tr>
+}
+        </table>
+    </div>
+}
